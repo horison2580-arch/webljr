@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kariotipe Interaktif dan Simulator Nondisjunction</title>
+<meta name="description" content="Alat peraga genetika: kariotipe manusia normal (2n = 46), anatomi kromosom, simulasi nondisjunction meiosis, dan komparator kelainan kromosom.">
+<meta name="theme-color" content="#F2F4F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234B3C9A'/%3E%3Cpath d='M11 6v20M21 6v20' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Pola pita G (Giemsa); dibuat di luar elemen tersembunyi agar tetap dirender di semua peramban -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="bands0" width="20" height="26" patternUnits="userSpaceOnUse"><rect y="3" width="20" height="4" fill="#000" opacity=".26"/><rect y="11" width="20" height="2" fill="#000" opacity=".2"/><rect y="17" width="20" height="5" fill="#000" opacity=".28"/></pattern>
+    <pattern id="bands1" width="20" height="22" patternUnits="userSpaceOnUse"><rect y="1" width="20" height="3" fill="#000" opacity=".24"/><rect y="8" width="20" height="5" fill="#000" opacity=".28"/><rect y="16" width="20" height="2" fill="#000" opacity=".2"/></pattern>
+    <pattern id="bands2" width="20" height="30" patternUnits="userSpaceOnUse"><rect y="5" width="20" height="2" fill="#000" opacity=".2"/><rect y="12" width="20" height="6" fill="#000" opacity=".26"/><rect y="23" width="20" height="3" fill="#000" opacity=".24"/></pattern>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Kariotipe interaktif dan simulator nondisjunction</h1>
+    <p class="lede">Empat panel untuk menjelajah kromosom manusia sendiri: dari peta 46 kromosom, bentuk satu kromosom, sampai penyebab dan akibat kelainan jumlahnya.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Panel">
+  <div class="wrap tablist" role="tablist">
+    <button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><b>1</b> Peta kariotipe</button>
+    <button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><b>2</b> Anatomi kromosom</button>
+    <button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><b>3</b> Nondisjunction</button>
+    <button role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1"><b>4</b> Komparator kelainan</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- PANEL 1 -->
+  <section id="panel-1" class="panel" role="tabpanel" aria-labelledby="tab-1">
+    <div class="phead"><h2>Peta kariotipe manusia normal (2n&nbsp;=&nbsp;46)</h2>
+      <p>23 pasang kromosom: nomor 1 sampai 22 (autosom) dan pasangan ke-23 (gonosom XX/XY). Klik sebuah pasangan untuk membuka kartu informasi ukuran, kelompok Denver (A–G), dan letak sentromernya.</p></div>
+    <div class="cols">
+      <div class="stage">
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="Jenis kelamin kariotipe">
+            <button data-sex="XX" aria-pressed="true">Perempuan, 46, XX</button>
+            <button data-sex="XY" aria-pressed="false">Laki-laki, 46, XY</button>
+          </div>
+          <div class="seg" role="group" aria-label="Pewarnaan kromosom">
+            <button data-color="group" aria-pressed="true">Warna: kelompok Denver</button>
+            <button data-color="type" aria-pressed="false">Warna: tipe sentromer</button>
+          </div>
+        </div>
+        <div id="k1" class="karyo-wrap"></div>
+        <ul id="legend1" class="legend"></ul>
+      </div>
+      <aside id="card1" class="card" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- PANEL 2 -->
+  <section id="panel-2" class="panel" role="tabpanel" aria-labelledby="tab-2" hidden>
+    <div class="phead"><h2>Anatomi dan klasifikasi bentuk kromosom</h2>
+      <p>Satu kromosom metafase diperbesar. Pilih bagiannya untuk menyorot dan membaca fungsinya, lalu bandingkan keempat tipe kromosom berdasarkan letak sentromer.</p></div>
+    <div class="cols">
+      <div class="stage">
+        <div class="toolbar"><div class="seg" id="types2" role="group" aria-label="Tipe kromosom berdasarkan letak sentromer"></div></div>
+        <div id="anat" class="anat-wrap"></div>
+      </div>
+      <aside class="card">
+        <h3>Bagian kromosom</h3>
+        <div id="parts2" class="partlist" role="group" aria-label="Bagian kromosom"></div>
+        <div id="partinfo" class="info" aria-live="polite"></div>
+        <hr>
+        <div id="typeinfo" class="info" aria-live="polite"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PANEL 3 -->
+  <section id="panel-3" class="panel" role="tabpanel" aria-labelledby="tab-3" hidden>
+    <div class="phead"><h2>Mekanisme gagal berpisah (nondisjunction)</h2>
+      <p>Simulasi meiosis dengan fokus pada Anafase I dan Anafase II. Pilih skenario, lalu jalankan animasinya atau maju satu tahap demi satu tahap.</p></div>
+    <div class="toolbar">
+      <div class="seg" id="scen3" role="group" aria-label="Skenario meiosis"></div>
+      <div class="seg" id="chr3" role="group" aria-label="Pasangan kromosom yang diamati"></div>
+    </div>
+    <ol id="stepper3" class="stepper" aria-label="Tahap meiosis"></ol>
+    <div class="stage sim"><svg id="sim3" viewBox="0 0 880 400" role="img" aria-labelledby="sim3-title"><title id="sim3-title">Simulasi meiosis</title></svg></div>
+    <div class="controls">
+      <button id="prev3" class="btn" type="button">Mundur</button>
+      <button id="play3" class="btn primary" type="button">Putar</button>
+      <button id="next3" class="btn" type="button">Maju</button>
+      <button id="reset3" class="btn" type="button">Ulangi dari awal</button>
+    </div>
+    <div class="cols two">
+      <div id="cap3" class="card" aria-live="polite"></div>
+      <div id="res3" class="card"></div>
+    </div>
+  </section>
+
+  <!-- PANEL 4 -->
+  <section id="panel-4" class="panel" role="tabpanel" aria-labelledby="tab-4" hidden>
+    <div class="phead"><h2>Komparator kariotipe: normal dan kelainan</h2>
+      <p>Geser pembatas untuk membandingkan kariotipe normal (kiri) dengan kariotipe penderita (kanan). Pasangan yang bermasalah langsung disorot.</p></div>
+    <div class="toolbar">
+      <div class="seg" id="syn4" role="group" aria-label="Kelainan kromosom"></div>
+      <div class="seg" id="sex4" role="group" aria-label="Jenis kelamin"></div>
+      <div class="seg" id="mode4" role="group" aria-label="Tampilan pembanding">
+        <button data-pos="100" type="button">Hanya normal</button>
+        <button data-pos="50" type="button">Bagi dua</button>
+        <button data-pos="0" type="button">Hanya penderita</button>
+      </div>
+    </div>
+    <div id="cmp" class="compare"></div>
+    <div id="facts4" class="facts" aria-live="polite"></div>
+    <h3 class="tt">Matriks data kelainan kromosom</h3>
+    <p class="swipe">Geser tabel ke samping untuk melihat semua kolom.</p>
+    <div class="tablewrap"><table id="matrix"><caption class="sr">Matriks data kelainan kromosom. Klik baris untuk membandingkan.</caption></table></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Ukuran kromosom memakai rakitan genom referensi GRCh38 (dibulatkan). Bentuk kromosom pada gambar adalah ilustrasi skematis, bukan citra mikroskop.</p>
+</footer>
+
+<script src="js/data.js" defer></script>
+<script src="js/chromosome.js" defer></script>
+<script src="js/panel1.js" defer></script>
+<script src="js/panel2.js" defer></script>
+<script src="js/panel3.js" defer></script>
+<script src="js/panel4.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
